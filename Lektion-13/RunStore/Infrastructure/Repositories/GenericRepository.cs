@@ -27,6 +27,11 @@ public class GenericRepository<T>(RunStoreDbContext context) : IGenericRepositor
         return await context.Set<T>().ToListAsync();
     }
 
+    public async Task<IReadOnlyList<T>> ListAsync(ISpecification<T> specification)
+    {
+        return await GenerateQuery(specification).ToListAsync();
+    }
+
     public async Task<bool> SaveAllAsync()
     {
         return await context.SaveChangesAsync() > 0;
@@ -37,5 +42,10 @@ public class GenericRepository<T>(RunStoreDbContext context) : IGenericRepositor
         context.Set<T>().Update(entity);
         // context.Set<T>().Attach(entity);
         // context.Entry(entity).State = EntityState.Modified;
+    }
+
+    private IQueryable<T> GenerateQuery(ISpecification<T> specification)
+    {
+        return QueryGenerator<T>.CreateQuery(context.Set<T>().AsQueryable(), specification);
     }
 }
