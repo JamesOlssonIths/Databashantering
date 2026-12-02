@@ -4,13 +4,15 @@ using System.Linq;
 using System.Threading.Tasks;
 using Client.DTOs;
 using CommunityToolkit.Mvvm.ComponentModel;
+using Core.Entities;
 using Core.Interfaces;
+using Core.Specifications;
 
 namespace Client.ViewModels;
 
 public partial class CustomersViewModel : ViewModelBase
 {
-    private readonly ICustomerRepository? _repo;
+    private readonly IGenericRepository<Customer>? _repo;
 
     [ObservableProperty]
     public partial ObservableCollection<CustomersListDto> Customers { get; set; } = [];
@@ -20,7 +22,7 @@ public partial class CustomersViewModel : ViewModelBase
         PageTitle = "Kunder";
     }
 
-    public CustomersViewModel(ICustomerRepository repo)
+    public CustomersViewModel(IGenericRepository<Customer> repo)
     {
         PageTitle = "Kunder";
         _repo = repo;
@@ -37,8 +39,8 @@ public partial class CustomersViewModel : ViewModelBase
         {
             if (_repo is not null)
             {
-                // Entity typer
-                var entities = await _repo.ListAllAsync();
+
+                var entities = await _repo.ListAsync(new CustomerSpecification());
                 // Projicering...
                 var customers = entities.Select(c => new CustomersListDto
                 {

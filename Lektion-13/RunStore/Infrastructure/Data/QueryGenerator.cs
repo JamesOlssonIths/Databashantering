@@ -1,5 +1,6 @@
 using Core.Entities;
 using Core.Interfaces;
+using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure.Data;
 
@@ -21,6 +22,9 @@ public class QueryGenerator<T> where T : BaseEntity
         {
             predicate = predicate.OrderByDescending(specification.OrderByDescending);
         }
+
+        predicate = specification.Includes.Aggregate(predicate, (current, include) => current.Include(include));
+        predicate = specification.ThenIncludes.Aggregate(predicate, (current, include) => current.Include(include));
 
         return predicate;
     }

@@ -9,4 +9,9 @@ public interface ISpecification<T>
     // Sorteringsfrågor
     Expression<Func<T, object>>? OrderByAscending { get; }
     Expression<Func<T, object>>? OrderByDescending { get; }
+    // Join frågor (include)
+    List<Expression<Func<T, object>>> Includes { get; }
+    // Nästlade join frågor (thenInclude)
+    // "Addresses.PostalCode.City"
+    List<string> ThenIncludes { get; }
 }

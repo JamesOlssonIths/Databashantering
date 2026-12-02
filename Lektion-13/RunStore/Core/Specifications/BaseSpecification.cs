@@ -16,6 +16,20 @@ public class BaseSpecification<T>(Expression<Func<T, bool>>? predicate) : ISpeci
     // Sortera fallande
     public Expression<Func<T, object>>? OrderByDescending { get; private set; }
 
+    public List<Expression<Func<T, object>>> Includes { get; } = [];
+
+    public List<string> ThenIncludes { get; } = [];
+
+    protected void AddInclude(Expression<Func<T, object>> expression)
+    {
+        Includes.Add(expression);
+    }
+
+    protected void AddInclude(string expression)
+    {
+        ThenIncludes.Add(expression);
+    }
+
     protected void AddOrderByAscending(Expression<Func<T, object>> expression)
     {
         OrderByAscending = expression;

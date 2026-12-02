@@ -8,6 +8,7 @@ using System.Linq;
 using Client.DTOs;
 using Core.Entities;
 using Core.Specifications;
+using Client.Extensions;
 
 namespace Client.ViewModels;
 
@@ -103,18 +104,8 @@ public partial class ProductsViewModel : ViewModelBase
             _mainWindowViewModel!.IsBusy = true;
             if (_productRepo is not null)
             {
-
-                var spec = new ProductSpecification(SearchValue, "priceDesc");
-                var entities = await _productRepo.ListAsync(spec);
-                var products = entities.Select(c => new ProductListDto
-                {
-                    Id = c.Id,
-                    Name = c.Name,
-                    Price = c.Price,
-                    ItemNumber = c.ItemNumber,
-                    Supplier = c.Supplier is null ? "Saknas" : c.Supplier.Name
-                });
-                Products = new ObservableCollection<ProductListDto>(products);
+                var entities = await _productRepo.ListAsync(new ProductSpecification(SearchValue, null));
+                Products = new ObservableCollection<ProductListDto>(entities.Select(p => p.MapTo()).ToList());
             }
         }
         catch (Exception ex)

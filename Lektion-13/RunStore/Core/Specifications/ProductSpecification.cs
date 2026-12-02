@@ -20,5 +20,7 @@ public class ProductSpecification : BaseSpecification<Product>
                 AddOrderByAscending(c => c.Name);
                 break;
         }
+
+        AddInclude(c => c.Supplier!);
     }
 }
