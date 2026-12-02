@@ -10,9 +10,16 @@ public class QueryGenerator<T> where T : BaseEntity
         if (specification.Predicate is not null)
         {
             predicate = predicate.Where(specification.Predicate); // c => c.Name.Contains('t-shirt')
-            // c => c.Id = 10
-            // c => c.FirstName == 'Michael'
-            // c => c.AddressType == 1
+        }
+
+        if (specification.OrderByAscending is not null)
+        {
+            predicate = predicate.OrderBy(specification.OrderByAscending); // c => c.Price
+        }
+
+        if (specification.OrderByDescending is not null)
+        {
+            predicate = predicate.OrderByDescending(specification.OrderByDescending);
         }
 
         return predicate;

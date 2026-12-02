@@ -104,7 +104,7 @@ public partial class ProductsViewModel : ViewModelBase
             if (_productRepo is not null)
             {
 
-                var spec = new ProductSpecification(SearchValue);
+                var spec = new ProductSpecification(SearchValue, "priceDesc");
                 var entities = await _productRepo.ListAsync(spec);
                 var products = entities.Select(c => new ProductListDto
                 {

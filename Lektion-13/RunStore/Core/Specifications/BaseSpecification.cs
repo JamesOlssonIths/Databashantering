@@ -1,3 +1,4 @@
+using System.Dynamic;
 using System.Linq.Expressions;
 using Core.Interfaces;
 
@@ -9,4 +10,19 @@ public class BaseSpecification<T>(Expression<Func<T, bool>>? predicate) : ISpeci
 
     // Detta är vår where fråga...
     public Expression<Func<T, bool>>? Predicate => predicate;
+
+    // Sortera stigande
+    public Expression<Func<T, object>>? OrderByAscending { get; private set; }
+    // Sortera fallande
+    public Expression<Func<T, object>>? OrderByDescending { get; private set; }
+
+    protected void AddOrderByAscending(Expression<Func<T, object>> expression)
+    {
+        OrderByAscending = expression;
+    }
+
+    protected void AddOrderByDescending(Expression<Func<T, object>> expression)
+    {
+        OrderByDescending = expression;
+    }
 }
