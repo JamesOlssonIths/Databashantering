@@ -46,18 +46,6 @@ public partial class CustomersViewModel : ViewModelBase
 
                 var entities = await _repo.ListAsync(new CustomerSpecification());
                 var customers = _mapper!.Map<List<CustomersListDto>>(entities);
-                // Projicering...
-                // var customers = entities.Select(c => new CustomersListDto
-                // {
-                //     Id = c.Id,
-                //     FirstName = c.FirstName,
-                //     LastName = c.LastName,
-                //     Email = c.Email,
-                //     Phone = c.Phone ?? "Saknas",
-                //     Address = c.Addresses.First().AddressLine,
-                //     PostalCode = c.Addresses.First().PostalCode.Code,
-                //     City = c.Addresses.First().PostalCode.City.Name
-                // });
 
                 Customers = new ObservableCollection<CustomersListDto>(customers);
             }

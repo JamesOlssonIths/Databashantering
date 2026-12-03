@@ -31,7 +31,7 @@ public partial class App : Application
         collection.AddLogging();
         collection.AddAutoMapper(config =>
         {
-            config.LicenseKey = "<YOUR LICENS KEY";
+            config.LicenseKey = "YOU LICENSE KEY";
             config.AddProfile<MappingProfiles>();
         });
 
