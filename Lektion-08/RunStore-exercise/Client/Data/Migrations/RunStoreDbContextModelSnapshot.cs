@@ -22,6 +22,28 @@ namespace Client.Data.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("Client.Entities.Address", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("AddressLine")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("addressLine");
+
+                    b.Property<int>("CustomerId")
+                        .HasColumnType("integer")
+                        .HasColumnName("customerId");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("addresses", (string)null);
+                });
+
             modelBuilder.Entity("Client.Entities.Customer", b =>
                 {
                     b.Property<int>("Id")
@@ -30,6 +52,10 @@ namespace Client.Data.Migrations
                         .HasColumnName("id");
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("AddressId")
+                        .HasColumnType("integer")
+                        .HasColumnName("address_id");
 
                     b.Property<string>("Email")
                         .IsRequired()
@@ -214,6 +240,21 @@ namespace Client.Data.Migrations
                         });
                 });
 
+            modelBuilder.Entity("customeraddresses", b =>
+                {
+                    b.Property<int>("address_id")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("customer_id")
+                        .HasColumnType("integer");
+
+                    b.HasKey("address_id", "customer_id");
+
+                    b.HasIndex("customer_id");
+
+                    b.ToTable("customeraddresses");
+                });
+
             modelBuilder.Entity("Client.Entities.Product", b =>
                 {
                     b.HasOne("Client.Entities.Supplier", "Supplier")
@@ -234,6 +275,21 @@ namespace Client.Data.Migrations
                         .IsRequired();
 
                     b.Navigation("Customer");
+                });
+
+            modelBuilder.Entity("customeraddresses", b =>
+                {
+                    b.HasOne("Client.Entities.Address", null)
+                        .WithMany()
+                        .HasForeignKey("address_id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Client.Entities.Customer", null)
+                        .WithMany()
+                        .HasForeignKey("customer_id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Client.Entities.Customer", b =>

@@ -25,35 +25,41 @@ namespace Client.Data.Migrations
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
                     b.Property<string>("Description")
-                        .HasColumnType("text");
+                        .HasColumnType("VARCHAR(2048)")
+                        .HasColumnName("description");
 
                     b.Property<string>("ImageUrl")
-                        .HasColumnType("text");
+                        .HasColumnType("VARCHAR(128)")
+                        .HasColumnName("imageUrl");
 
                     b.Property<string>("ItemNumber")
                         .IsRequired()
-                        .HasColumnType("text");
+                        .HasColumnType("VARCHAR(15)")
+                        .HasColumnName("itemNumber");
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("text");
+                        .HasColumnType("VARCHAR(80)")
+                        .HasColumnName("productName");
 
-                    b.Property<int>("Price")
-                        .HasColumnType("integer");
+                    b.Property<decimal>("Price")
+                        .HasColumnType("numeric")
+                        .HasColumnName("price");
 
-                    b.Property<int?>("SupplierId")
+                    b.Property<int>("SupplierId")
                         .HasColumnType("integer");
 
                     b.HasKey("Id");
 
                     b.HasIndex("SupplierId");
 
-                    b.ToTable("Products");
+                    b.ToTable("products");
 
                     b.HasData(
                         new
@@ -63,7 +69,7 @@ namespace Client.Data.Migrations
                             ImageUrl = "https://res.cloudinary.com/softtech-dev/image/upload/v1786556514/shoe-1_qig4ut.jpg",
                             ItemNumber = "1000",
                             Name = "Core 2000",
-                            Price = 1295,
+                            Price = 1295m,
                             SupplierId = 1
                         },
                         new
@@ -73,7 +79,7 @@ namespace Client.Data.Migrations
                             ImageUrl = "https://res.cloudinary.com/softtech-dev/image/upload/v1786556530/shoe-3_qbzcwy.jpg",
                             ItemNumber = "1001",
                             Name = "Gel 27",
-                            Price = 2295,
+                            Price = 2295m,
                             SupplierId = 2
                         });
                 });
@@ -82,17 +88,23 @@ namespace Client.Data.Migrations
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("text");
+                        .HasMaxLength(80)
+                        .HasColumnType("VARCHAR")
+                        .HasColumnName("supplierName");
 
                     b.HasKey("Id");
 
-                    b.ToTable("Suppliers");
+                    b.HasIndex("Name")
+                        .IsUnique();
+
+                    b.ToTable("supplier", (string)null);
 
                     b.HasData(
                         new
@@ -119,9 +131,13 @@ namespace Client.Data.Migrations
 
             modelBuilder.Entity("Client.Entities.Product", b =>
                 {
-                    b.HasOne("Client.Entities.Supplier", null)
+                    b.HasOne("Client.Entities.Supplier", "Supplier")
                         .WithMany("Products")
-                        .HasForeignKey("SupplierId");
+                        .HasForeignKey("SupplierId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Supplier");
                 });
 
             modelBuilder.Entity("Client.Entities.Supplier", b =>

@@ -6,7 +6,7 @@ using Client.Configuration;
 
 namespace Client.Data;
 
-public class RunStoreDbContext : DbContext
+public class RunStoreDbContext (DbContextOptions options) : DbContext(options)
 {
     public DbSet<Product> Products { get; set; }
     public DbSet<Supplier> Suppliers { get; set; }
@@ -16,11 +16,13 @@ public class RunStoreDbContext : DbContext
     public DbSet<PostalCode> PostalCodes { get; set; }
     public DbSet<City> Cities { get; set; }
 
-    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-    {
-        optionsBuilder.UseNpgsql("Server=127.0.0.1;Port=5432;Database=runstoredb;User Id=postgres;Password=postgres");
-        optionsBuilder.LogTo(Console.WriteLine, LogLevel.Information);
-    }
+
+    // Det som sker i App.axmal.cs är detta + ctor.
+    // protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+    // {
+    //     optionsBuilder.UseNpgsql("Server=127.0.0.1;Port=5432;Database=runstoredb;User Id=postgres;Password=postgres");
+    //     optionsBuilder.LogTo(Console.WriteLine, LogLevel.Information);
+    // }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

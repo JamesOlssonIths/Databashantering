@@ -2,9 +2,8 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Client.Entities;
 
-public class Product
+public class Product : BasEntity
 {
-    public int Id { get; set; }
     public string? Description { get; set; }
     public string? ImageUrl { get; set; }
     public required string ItemNumber { get; set; }

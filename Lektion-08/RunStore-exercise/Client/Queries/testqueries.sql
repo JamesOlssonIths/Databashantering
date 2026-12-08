@@ -26,3 +26,9 @@ VALUES
 
 SELECT ordernumber,orderdate,firstname,lastname,email FROM salesorders INNER JOIN customers
     ON salesorders.customer_id = customers.id;
+
+
+INSERT INTO "Address"("AddressLine","CustomerId")
+VALUES('Gatan 1', 1),('Gatan2', 2)
+
+SELECT * FROM "Address"

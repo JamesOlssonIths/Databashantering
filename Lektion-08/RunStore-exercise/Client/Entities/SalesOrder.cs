@@ -2,9 +2,8 @@ using System;
 
 namespace Client.Entities;
 
-public class SalesOrder
+public class SalesOrder :BasEntity
 {
-    public int Id { get; set; }
     public required string OrderNumber { get; set; }
     public DateTime OrderDate { get; set; } = DateTime.Now;
     public int CustomerId { get; set; }

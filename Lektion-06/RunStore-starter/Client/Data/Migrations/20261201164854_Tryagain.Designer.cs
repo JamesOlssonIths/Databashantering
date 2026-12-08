@@ -11,8 +11,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace Client.Data.Migrations
 {
     [DbContext(typeof(RunStoreDbContext))]
-    [Migration("20261113122855_TryAgain")]
-    partial class TryAgain
+    [Migration("20261201164854_Tryagain")]
+    partial class Tryagain
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -62,20 +62,20 @@ namespace Client.Data.Migrations
                         new
                         {
                             Id = 1,
-                            Description = "Lorem ipsum dolor sit amet",
-                            ImageUrl = "https://res.cloudinary.com/softtech-dev/image/upload/v1786556514/shoe-1_qig4ut.jpg",
-                            ItemNumber = "1000",
-                            Name = "Core 2000",
-                            Price = 1295
+                            Description = "Lätta terrängskor med bra grepp och dämpning för längre pass.",
+                            ImageUrl = "https://example.com/images/trail-pro.jpg",
+                            ItemNumber = "RS-1001",
+                            Name = "Löparskor Trail Pro",
+                            Price = 1299
                         },
                         new
                         {
                             Id = 2,
-                            Description = "Lorem ipsum dolor sit amet",
-                            ImageUrl = "https://res.cloudinary.com/softtech-dev/image/upload/v1786556530/shoe-3_qbzcwy.jpg",
-                            ItemNumber = "1001",
-                            Name = "Gel 27",
-                            Price = 2295
+                            Description = "Andningsbara strumpor som minskar risken för skavsår.",
+                            ImageUrl = "https://example.com/images/trail-pro.jpg",
+                            ItemNumber = "RS-2001",
+                            Name = "Löparstrumpor 3-pack",
+                            Price = 199
                         });
                 });
 
@@ -99,7 +99,7 @@ namespace Client.Data.Migrations
                         new
                         {
                             Id = 1,
-                            Name = "Asics"
+                            Name = "Acics"
                         },
                         new
                         {

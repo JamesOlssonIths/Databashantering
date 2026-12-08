@@ -15,7 +15,7 @@ public class RunStoreDbContext : DbContext
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
-        optionsBuilder.UseNpgsql("<YOUR CONNECTIONSTRING HERE!>");
+        optionsBuilder.UseNpgsql("Host=localhost;Port=5432;Database=runstoredb;Username=postgres;Password=postgres");
         optionsBuilder.LogTo(Console.WriteLine, LogLevel.Information);
     }
 
@@ -26,6 +26,29 @@ public class RunStoreDbContext : DbContext
         modelBuilder.ApplyConfiguration(new ProductConfiguration());
         modelBuilder.ApplyConfiguration(new CustomerConfiguration());
         modelBuilder.ApplyConfiguration(new SalesOrderConfiguration());
+
+        modelBuilder.Entity<Address>().ToTable("addresses");
+        modelBuilder.Entity<Address>()
+            .Property(a=> a.AddressLine)
+            .HasColumnName("addressLine");
+
+        modelBuilder.Entity<Address>()
+            .Property(a=>a.CustomerId)
+            .HasColumnName("customerId");
+
+        //Confa många till många rel mellan address och customer
+        modelBuilder.Entity<Customer>()
+            .HasMany(a => a.Addresses)
+            .WithMany(c=> c.Customers)
+            .UsingEntity("customeraddresses",
+                //till höger (r) har vi en tabll address som kommer att ha många address id i tabllen customeraddresses
+                r => r.HasOne(typeof(Address)).WithMany().HasForeignKey("address_id").OnDelete(DeleteBehavior.Restrict),
+                // Till vänster har vi en tabll/klass customer som kommer att ha många kund od i tabllen customeraddress
+                l => l.HasOne(typeof(Customer)).WithMany().HasForeignKey("customer_id").OnDelete(DeleteBehavior.Restrict)
+
+            );
+
+
 
         modelBuilder.Entity<Supplier>()
                     .HasData(

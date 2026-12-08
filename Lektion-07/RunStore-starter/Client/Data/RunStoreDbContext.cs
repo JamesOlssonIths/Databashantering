@@ -12,13 +12,32 @@ public class RunStoreDbContext : DbContext
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
-        optionsBuilder.UseNpgsql("<Your connectionString here!>");
+        optionsBuilder.UseNpgsql("Host=localhost;Port=5432;Database=runstoredb;Username=postgres;Password=postgres");
         optionsBuilder.LogTo(Console.WriteLine, LogLevel.Information);
     }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        base.OnModelCreating(modelBuilder);
+
+        //Fluent api
+        modelBuilder.Entity<Supplier>(
+            c => c.ToTable("supplier")
+            .Property(p=> p.Name)
+            .HasColumnName("supplierName")
+            .HasMaxLength(80)
+            .HasColumnType("VARCHAR")
+            .IsRequired()
+
+        );
+
+        modelBuilder.Entity<Supplier>(
+            c=> c.Property(p=>p.Id)
+            .HasColumnName("id")
+        );
+
+        modelBuilder.Entity<Supplier>(
+            c=> c.HasIndex(n=> n.Name).IsUnique()
+        );
 
         modelBuilder.Entity<Supplier>()
                     .HasData(
@@ -50,7 +69,7 @@ public class RunStoreDbContext : DbContext
                 Name = "Core 2000",
                 ImageUrl = "https://res.cloudinary.com/softtech-dev/image/upload/v1786556514/shoe-1_qig4ut.jpg",
                 Description = "Lorem ipsum dolor sit amet",
-                Price = 1295,
+                Price = 1295M,
                 SupplierId = 1
             },
             new
@@ -60,7 +79,7 @@ public class RunStoreDbContext : DbContext
                 Name = "Gel 27",
                 ImageUrl = "https://res.cloudinary.com/softtech-dev/image/upload/v1786556530/shoe-3_qbzcwy.jpg",
                 Description = "Lorem ipsum dolor sit amet",
-                Price = 2295,
+                Price = 2295M,
                 SupplierId = 2
             }
         );

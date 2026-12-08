@@ -8,7 +8,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace Client.Data.Migrations
 {
     /// <inheritdoc />
-    public partial class TryAgain : Migration
+    public partial class Tryagain : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -54,8 +54,8 @@ namespace Client.Data.Migrations
                 columns: new[] { "Id", "Description", "ImageUrl", "ItemNumber", "Name", "Price", "SupplierId" },
                 values: new object[,]
                 {
-                    { 1, "Lorem ipsum dolor sit amet", "https://res.cloudinary.com/softtech-dev/image/upload/v1786556514/shoe-1_qig4ut.jpg", "1000", "Core 2000", 1295, null },
-                    { 2, "Lorem ipsum dolor sit amet", "https://res.cloudinary.com/softtech-dev/image/upload/v1786556530/shoe-3_qbzcwy.jpg", "1001", "Gel 27", 2295, null }
+                    { 1, "Lätta terrängskor med bra grepp och dämpning för längre pass.", "https://example.com/images/trail-pro.jpg", "RS-1001", "Löparskor Trail Pro", 1299, null },
+                    { 2, "Andningsbara strumpor som minskar risken för skavsår.", "https://example.com/images/trail-pro.jpg", "RS-2001", "Löparstrumpor 3-pack", 199, null }
                 });
 
             migrationBuilder.InsertData(
@@ -63,7 +63,7 @@ namespace Client.Data.Migrations
                 columns: new[] { "Id", "Name" },
                 values: new object[,]
                 {
-                    { 1, "Asics" },
+                    { 1, "Acics" },
                     { 2, "Nike" },
                     { 3, "CLN Athletics" },
                     { 4, "Swix" }

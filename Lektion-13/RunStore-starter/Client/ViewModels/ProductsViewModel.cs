@@ -143,8 +143,3 @@ public partial class ProductsViewModel : ViewModelBase
         }
     }
 }
-
-
-
-
-

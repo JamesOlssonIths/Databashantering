@@ -5,7 +5,7 @@
 namespace Client.Data.Migrations
 {
     /// <inheritdoc />
-    public partial class AddedRelation : Migration
+    public partial class AddedRealtion : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)

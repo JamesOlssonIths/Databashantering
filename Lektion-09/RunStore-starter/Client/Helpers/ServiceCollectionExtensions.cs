@@ -14,7 +14,7 @@ public static class ServiceCollectionExtensions
 {
     public static void AddServices(this IServiceCollection collection)
     {
-        collection.AddDbContext<RunStoreDbContext>();
+
         collection.AddSingleton<MainWindowViewModel>();
         collection.AddSingleton<PageViewFactory>();
         collection.AddTransient<HomeViewModel>();

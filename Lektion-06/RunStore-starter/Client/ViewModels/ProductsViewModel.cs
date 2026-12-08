@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.ObjectModel;
 using System.Threading.Tasks;
+using Avalonia.Controls;
 using Client.Interfaces;
 using Client.Models;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -10,7 +11,9 @@ namespace Client.ViewModels;
 
 public partial class ProductsViewModel : ViewModelBase
 {
-    private readonly IProductService<Product>? _productService;
+    //private readonly IProductService<Product>? _productService;
+
+    private readonly IProductRepo? _ProductRepo;
     private readonly MainWindowViewModel? _mainWindowViewModel;
     private string _productId = string.Empty;
 
@@ -18,21 +21,32 @@ public partial class ProductsViewModel : ViewModelBase
     public partial bool ShowDialog { get; set; }
 
     [ObservableProperty]
-    public partial ObservableCollection<Product> Products { get; set; } = [];
+    //public partial ObservableCollection<Product> Products { get; set; } = [];
+    public partial ObservableCollection<Entities.Product> Products { get; set; } = [];
 
     public ProductsViewModel()
     {
         PageTitle = "Våra produkter";
         Init();
     }
-    public ProductsViewModel(IProductService<Product> productService, MainWindowViewModel mainWindowViewModel)
-    {
-        _productService = productService;
-        _mainWindowViewModel = mainWindowViewModel;
-        PageTitle = "Våra produkter";
 
+    public ProductsViewModel(IProductRepo repo, MainWindowViewModel mainWindowViewModel)
+    {
+        _mainWindowViewModel = mainWindowViewModel;
+        _ProductRepo = repo;
+        PageTitle = "Våra produkter";
+        
         Init();
     }
+    // public ProductsViewModel(IProductService<Product> productService, MainWindowViewModel mainWindowViewModel)
+    // {
+    //     _productService = productService;
+    //     _mainWindowViewModel = mainWindowViewModel;
+    //     PageTitle = "Våra produkter";
+
+    //     Init();
+    // }
+    
 
     [RelayCommand]
     private async Task Delete(string id)
@@ -73,14 +87,24 @@ public partial class ProductsViewModel : ViewModelBase
     {
         try
         {
-            if (_productService is not null)
+            if(_ProductRepo is not null)
             {
-                Products = new ObservableCollection<Product>(await _productService.ListAll());
+                Products = new ObservableCollection<Entities.Product>(await _ProductRepo.ListAllAsync());
+
             }
+            // if (_productService is not null)
+            // {
+            //     Products = new ObservableCollection<Product>(await _productService.ListAll());
+            // }
         }
         catch (Exception ex)
         {
             Console.WriteLine(ex.Message);
+        }
+        finally
+        {
+
+            _mainWindowViewModel!.IsBusy = true;
         }
     }
 }
